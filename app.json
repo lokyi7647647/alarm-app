@@ -47,6 +47,14 @@
           "savePhotosPermission": "Allow $(PRODUCT_NAME) to save images to your photo library.",
           "granularPermissions": []
         }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false
+        }
       ]
     ],
     "experiments": {
