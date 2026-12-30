@@ -5,10 +5,8 @@ import { Alert, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'r
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
-  EARLIEST_HOUR,
   formatTime,
   getLockedRing,
-  isAllowedTime,
   summarizeDays,
   WEEKDAYS,
   type Weekday,
@@ -78,7 +76,7 @@ function AlarmTimeScreen() {
   const onSky = sky.needsLightText ? '#FFFFFF' : colors.onBackground;
   const time = formatTime(hour, minute);
 
-  const canSave = days.length > 0 && isAllowedTime(hour);
+  const canSave = days.length > 0;
   const movedDays = WEEKDAYS.flatMap(({ day, name }) => {
     const owner = times.find((t) => t.id !== id && t.days.includes(day));
     return owner && days.includes(day)
@@ -243,11 +241,6 @@ function AlarmTimeScreen() {
               setHour(nextHour);
               setMinute(nextMinute);
             }}
-            onTooEarly={() =>
-              showToast(
-                `Alarms can ring from ${formatTime(EARLIEST_HOUR, 0)} to ${formatTime(23, 59)}.`
-              )
-            }
           />
         </SheetCard>
         <DaysCard

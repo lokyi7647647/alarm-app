@@ -26,13 +26,9 @@ export const WEEKDAYS: { day: Weekday; letter: string; name: string }[] = [
   { day: 6, letter: 'S', name: 'Sunday' },
 ];
 
-/** The app's day changes at 3 am, so 00:00–02:59 can't be used. */
-export const EARLIEST_HOUR = 3;
+/** The app's day changes at 3 am, so 12:30 AM on Monday rings late on Monday night. */
+const DAY_START_HOUR = 3;
 const LOCK_WINDOW_MS = 60 * 60 * 1000;
-
-export function isAllowedTime(hour: number) {
-  return hour >= EARLIEST_HOUR && hour <= 23;
-}
 
 /** Times are stored as 0–23 hours and shown on a 12-hour clock. */
 export function toClock(hour: number, minute: number) {
@@ -67,11 +63,13 @@ export function summarizeDays(days: Weekday[]) {
 }
 
 export function getNextRing(times: AlarmTime[], now: Date): Ring | null {
-  for (let offset = 0; offset <= 7; offset++) {
+  // Starts at yesterday, whose alarm may still ring in the hours after midnight.
+  for (let offset = -1; offset <= 7; offset++) {
     const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
     const day = ((date.getDay() + 6) % 7) as Weekday;
     const time = times.find((t) => t.enabled && t.days.includes(day));
     if (!time) continue;
+    if (time.hour < DAY_START_HOUR) date.setDate(date.getDate() + 1);
     date.setHours(time.hour, time.minute, 0, 0);
     if (date > now) return { timeId: time.id, day, at: date };
   }

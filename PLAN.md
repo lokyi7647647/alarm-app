@@ -13,7 +13,7 @@ The repo is a blank Expo SDK 58 starter: one placeholder screen in `src/app/inde
 - **On time:** finished within 10 minutes. **Late:** 10-30 minutes. **Missed:** not finished. Late and missed both break the streak.
 - The evening check-in is open from 5 pm to 3 am: one text box, then a 1-5 score, a reason and a suggestion.
 - The streak needs an on-time wake-up and a check-in on each alarm day. Days without an alarm are skipped. An open check-in window does not break the streak.
-- Alarms can be set for any time of day. The app's day changes at 3 am.
+- Alarms can be set for any time of day. The app's day changes at 3 am, so an alarm from 12:00 to 2:59 am belongs to the day before: 12:30 am on Monday rings late on Monday night.
 - That day's alarm locks 1 hour before it rings. Turning it off after that counts as missed.
 - Live camera photos only. Maths (5 problems) unlocks after about 10 seconds without a response, or after 3 rejections. It counts toward the streak and is labelled in history.
 - Photos stay on the phone. The server passes them to Claude and never stores or logs them.

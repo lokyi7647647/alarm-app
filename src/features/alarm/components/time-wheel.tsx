@@ -2,11 +2,9 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import type { SheetColors } from '@/lib/theme';
 
-import { EARLIEST_HOUR } from '../alarm-rules';
 import { WHEEL_ROW, WHEEL_ROWS, WheelColumn } from './wheel-column';
 
-const HOURS = Array.from({ length: 24 - EARLIEST_HOUR }, (_, i) => i + EARLIEST_HOUR);
-const HOUR_ROWS = HOURS.map((hour) => String(hour % 12 || 12));
+const HOUR_ROWS = Array.from({ length: 24 }, (_, hour) => String(hour % 12 || 12));
 const MINUTE_ROWS = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'));
 const PERIOD_ROWS = ['AM', 'PM'];
 
@@ -15,26 +13,19 @@ type Props = {
   minute: number;
   colors: SheetColors;
   onChange: (hour: number, minute: number) => void;
-  /** AM was chosen for 12, 1 or 2 o'clock, which is before the earliest time. */
-  onTooEarly: () => void;
 };
 
-/** Three rows tall. The hours run from 3 AM to 11 PM, so passing 12 changes AM and PM too. */
-export function TimeWheel({ hour, minute, colors, onChange, onTooEarly }: Props) {
-  function changePeriod(period: number) {
-    const next = (hour % 12) + period * 12;
-    if (next < EARLIEST_HOUR) onTooEarly();
-    onChange(Math.max(EARLIEST_HOUR, next), minute);
-  }
-
+/** Three rows tall. The hours go round all 24, so passing 12 changes AM and PM too. */
+export function TimeWheel({ hour, minute, colors, onChange }: Props) {
   return (
     <View style={styles.wheel}>
       <View style={[styles.slot, { backgroundColor: colors.fill }]} />
       <WheelColumn
         label="Hour"
+        loop
         rows={HOUR_ROWS}
-        index={hour - EARLIEST_HOUR}
-        onChange={(index) => onChange(HOURS[index], minute)}
+        index={hour}
+        onChange={(index) => onChange(index, minute)}
         colors={colors}
       />
       <Text
@@ -56,7 +47,7 @@ export function TimeWheel({ hour, minute, colors, onChange, onTooEarly }: Props)
         small
         rows={PERIOD_ROWS}
         index={hour < 12 ? 0 : 1}
-        onChange={changePeriod}
+        onChange={(period) => onChange((hour % 12) + period * 12, minute)}
         colors={colors}
       />
     </View>

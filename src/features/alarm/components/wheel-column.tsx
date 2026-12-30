@@ -17,6 +17,8 @@ export const WHEEL_ROW = 42;
 /** One row above and one below the chosen row. */
 export const WHEEL_ROWS = 3;
 
+/** A looping wheel has at least this many rows on each side, so a fast flick doesn't hit the end. */
+const LOOP_MARGIN = 60;
 const IDLE_MS = 200;
 const AUTO_SCROLL_MS = 1000;
 
@@ -41,9 +43,10 @@ type Props = {
 export function WheelColumn({ label, rows, index, onChange, loop, small, colors }: Props) {
   const reducedMotion = useReducedMotion();
   const count = rows.length;
-  // A looping wheel has three copies and always comes to rest in the middle one.
-  const allRows = loop ? [...rows, ...rows, ...rows] : rows;
-  const home = loop ? count : 0;
+  // A looping wheel repeats its rows and always comes to rest in the middle copy.
+  const copiesPerSide = loop ? Math.ceil(LOOP_MARGIN / count) : 0;
+  const allRows = Array.from({ length: copiesPerSide * 2 + 1 }, () => rows).flat();
+  const home = copiesPerSide * count;
 
   const box = useRef<ComponentRef<typeof View>>(null);
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
