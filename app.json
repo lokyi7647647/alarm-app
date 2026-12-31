@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "alarm-app",
-    "slug": "alarm-app",
+    "name": "codexgram",
+    "slug": "codexgram",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "alarmapp",
-    "userInterfaceStyle": "dark",
+    "scheme": "codexgram",
+    "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"
     },
@@ -31,21 +31,6 @@
           "backgroundColor": "#208AEF",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
-        }
-      ],
-      [
-        "expo-image-picker",
-        {
-          "photosPermission": "Allow $(PRODUCT_NAME) to access your photos so you can choose one.",
-          "cameraPermission": false,
-          "microphonePermission": false
-        }
-      ],
-      [
-        "expo-media-library",
-        {
-          "savePhotosPermission": "Allow $(PRODUCT_NAME) to save images to your photo library.",
-          "granularPermissions": []
         }
       ]
     ],
